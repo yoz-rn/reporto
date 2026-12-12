@@ -139,7 +139,84 @@ body {
   gap: 1rem;
 }
 
-.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;   /* minmax(0, 1fr) */
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.carousel-btn[hidden] { display: none; }
+
+.carousel-btn {
+  width: 2.25rem; height: 2.25rem;
+  font: inherit;
+  color: var(--text-main);
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.carousel-btn:hover { border-color: var(--border-active); }
+.carousel-btn[aria-disabled="true"] { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
+.carousel-btn:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
+
+/* jalur geser */
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;       /* berhenti pas di tiap slide */
+  overscroll-behavior-x: contain;      /* geser di ujung tidak memicu back/forward browser */
+  scrollbar-width: none;
+}
+.carousel-track { grid-column: 2; }
+.carousel-track::-webkit-scrollbar { display: none; }
+
+.slide {
+  flex: 0 0 100%;                      /* satu slide selebar jalur */
+  scroll-snap-align: center;
+  display: grid;
+  place-items: center;
+  padding: 0.25rem;
+}
+
+/* kartu proyek */
+.slide-card {
+  position: relative;                  /* acuan untuk tautan yang diperluas */
+  width: min(100%, 38rem);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+}
+.slide-card:hover, .slide-card:focus-within { border-color: var(--border-active); }
+
+.slide-thumb {
+  aspect-ratio: 16 / 9;                /* semua thumbnail satu rasio, mencegah layout bergeser */
+  background: repeating-linear-gradient(45deg, var(--border) 0 1px, transparent 1px 10px);
+}
+.slide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.slide-body { padding: 0.75rem 1rem 1rem; }
+.slide-title { margin: 0 0 0.5rem; }
+.slide-title a { color: var(--text-main); text-decoration: none; }
+.slide-title a:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
+
+/* stretched link: tautan judul menutupi seluruh kartu */
+.slide-title a::after { content: ""; position: absolute; inset: 0; }
+
+.slide-more { color: var(--border-active); font-size: 0.85rem; }
+.carousel-count { margin: 0.75rem 0 0; text-align: center; color: var(--text-muted); }
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* dua kolom sama lebar */
+  gap: 0.75rem;                      /* jarak antar tab */
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  background: var(--bg-main);        /* menutup konten yang tergulir di bawahnya */
+  border-bottom: 1px solid var(--border);
+}
 .tabs[hidden], .tabpanel[hidden] { display: none; }
 
 .tab {
@@ -161,3 +238,40 @@ body {
 }
 
 .tab:focus-visible { outline: 2px solid var(--text-main); outline-offset: 3px; }
+
+.achv-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* dua kolom sama lebar */
+  gap: 1rem;
+  width: min(100%, 32rem);                  /* tidak selebar panel */
+}
+
+.achv-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  text-decoration: none;
+}
+.achv-card:hover { border-color: var(--border-active); }
+.achv-card:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
+
+.achv-thumb {
+  aspect-ratio: 1;                          /* persegi */
+  background: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 10px);
+}
+.achv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.achv-title { font-size: 0.9rem; }
+
+.achv-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.achv-year { font-size: 0.8rem; color: var(--text-muted); }
+
+.achv-all { margin: 1rem 0 0; text-align: center; }
+.achv-all a { color: var(--border-active); }
+.achv-all a:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
