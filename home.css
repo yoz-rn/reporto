@@ -1,0 +1,163 @@
+:root { color-scheme: dark; }
+
+/* Teks untuk pembaca layar saja */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tautan lewati: tersembunyi sampai mendapat fokus keyboard */
+.skip-link {
+  position: absolute;
+  left: 0.5rem; top: -3rem;
+  z-index: 10;
+  padding: 0.4rem 0.8rem;
+  background: var(--text-main);
+  color: var(--bg-main);
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* Kerangka */
+.shell {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar content"
+    "statusbar statusbar";
+  height: 100dvh;
+}
+.shell > * { min-width: 0; }
+
+/* Sidebar */
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-right: 1px solid var(--border);
+}
+.nav-list, .sidebar-tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+
+.nav-item, .tool-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem; height: 2.25rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-item::before { content: "□"; }
+.nav-item[aria-current="page"] { color: var(--border-active); border-color: var(--border-active); }
+.nav-item[aria-current="page"]::before { content: "■"; }
+
+.tool-btn { color: var(--text-main); }
+.tool-btn[aria-disabled="true"] { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
+
+.nav-item:hover, .tool-btn:hover { color: var(--text-main); }
+.nav-item:focus-visible, .tool-btn:focus-visible, .cv-btn:focus-visible, .status-item:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* Header */
+.topbar {
+  grid-area: topbar;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.ascii-title { margin: 0; font-size: 1.75rem; line-height: 1.1; font-weight: bold; letter-spacing: 0.05em; }
+.subtitle { margin: 0.25rem 0 0; font-size: 0.9rem; font-weight: normal; color: var(--text-muted); }
+
+.cv-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-active);
+  color: var(--text-main);
+  text-decoration: none;
+}
+.cv-btn:hover { background: var(--border-active); color: var(--bg-main); }
+
+/* Konten dengan scrollbar internal */
+.content {
+  grid-area: content;
+  overflow-y: auto;
+  padding: 1rem;
+  scrollbar-color: var(--border) var(--bg-main);
+}
+
+/* Footer */
+.statusbar {
+  grid-area: statusbar;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.status-item {
+  padding: 0.1rem 0.4rem;
+  background: var(--text-main);
+  color: var(--bg-main);
+  text-decoration: none;
+}
+
+/* Font monospace bebas: tumpukan sistem, tanpa unduhan */
+body {
+  font-family: ui-monospace, "DejaVu Sans Mono", Consolas, Menlo,
+               "Liberation Mono", monospace;
+}
+
+/* ASCII art: tanpa ligature agar karakter tidak berubah bentuk */
+.ascii, .ascii-title {
+  font-variant-ligatures: none;
+  white-space: pre;
+}
+
+/* Tumpukan pane sementara */
+.pane { display: grid; gap: 1rem; }
+.pane + .pane { margin-top: 1.5rem; }
+
+/* Tiga kotak hero: lebar mengikuti mockup */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 1rem;
+}
+
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.tabs[hidden], .tabpanel[hidden] { display: none; }
+
+.tab {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: var(--border-active);
+  background: transparent;
+  border: 2px dashed var(--border-active);
+  cursor: pointer;
+}
+.tab[aria-selected="false"]::before { content: "▸ "; }
+
+.tab[aria-selected="true"] {
+  color: var(--bg-main);
+  background: var(--border-active);
+  border-style: solid;
+}
+
+.tab:focus-visible { outline: 2px solid var(--text-main); outline-offset: 3px; }

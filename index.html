@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yozarino Hady — IoT Engineer, Firmware Developer, Embedded System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="tui-base.css">
+  <link rel="stylesheet" href="home.css">
+
+  <script src="home.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Lewati ke konten</a>
+
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li><a class="nav-item" href="#hero" aria-current="page"><span class="sr-only">Hero</span></a></li>
+        <li><a class="nav-item" href="#projects"><span class="sr-only">Projects</span></a></li>
+        <li><a class="nav-item" href="#experience"><span class="sr-only">Experience</span></a></li>
+        <li><a class="nav-item" href="#achievements"><span class="sr-only">Achievements</span></a></li>
+      </ul>
+      <div class="sidebar-tools">
+        <button class="tool-btn" type="button" title="Performance mode">PM</button>
+        <button class="tool-btn" type="button" aria-disabled="true" title="Tema (belum tersedia)">TH</button>
+      </div>
+    </nav>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="sr-only">Yozarino Hady</h1>
+        <pre class="ascii-title" aria-hidden="true">YOZARINO HADY</pre>
+        <h2 class="subtitle">IoT Engineer, Firmware Developer, Embedded System</h2>
+      </div>
+      <a class="cv-btn" href="#">CV</a>
+    </header>
+
+    <main class="content" id="content" tabindex="0" aria-label="Konten">
+
+  <section class="pane" id="hero"
+           data-subtitle="IoT Engineer, Firmware Developer, Embedded System">
+    <div class="tui-panel" data-label="SUMMARY">
+      <p data-slot="summary">Ringkasan diri dua sampai tiga baris.</p>
+    </div>
+
+    <div class="hero-grid">
+      <div class="tui-panel" data-label="SKILLS">
+        <div data-slot="skills">primary dan secondary</div>
+      </div>
+      <div class="tui-panel" aria-hidden="true">
+        <pre class="ascii" data-slot="barber"></pre>
+      </div>
+      <div class="tui-panel" data-label="TOOLS">
+        <div data-slot="tools"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="projects" data-subtitle="Projects">
+    <div class="tui-panel" data-label="PROJECTS">
+      <div data-slot="carousel"></div>
+    </div>
+  </section>
+
+  <section class="pane" id="experience" data-subtitle="Experience">
+  <div class="tui-panel" data-label="EXPERIENCE">
+
+    <div class="tabs" role="tablist" aria-label="Jenis pengalaman" hidden>
+      <button class="tab" role="tab" id="tab-professional"
+              aria-controls="panel-professional" aria-selected="true">PROFESSIONAL</button>
+      <button class="tab" role="tab" id="tab-organization"
+              aria-controls="panel-organization" aria-selected="false" tabindex="-1">ORGANIZATION</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-professional"
+         aria-labelledby="tab-professional" tabindex="0">
+      <article class="entry">
+        <h3 data-slot="role">Peran</h3>
+        <p><span data-slot="org">Organisasi</span> · <span data-slot="period">Periode</span></p>
+        <ul data-slot="outputs"><li>Output yang dihasilkan</li></ul>
+      </article>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-organization"
+         aria-labelledby="tab-organization" tabindex="0">
+      <article class="entry">
+        <h3 data-slot="role">Peran</h3>
+        <p><span data-slot="org">Organisasi</span> · <span data-slot="period">Periode</span></p>
+        <ul data-slot="softskills"><li>Soft skill yang ditonjolkan</li></ul>
+      </article>
+    </div>
+
+  </div>
+  </section>
+
+  <section class="pane" id="achievements" data-subtitle="Achievements">
+    <div class="tui-panel" data-label="ACHIEVEMENTS">
+      <div data-slot="grid"></div>
+    </div>
+  </section>
+
+  </main>
+
+    <footer class="statusbar">
+      <a class="status-item" href="#">contact info</a>
+      <span class="status-item">binary clock</span>
+      <span class="status-item">terminal log</span>
+    </footer>
+
+  </div>
+</body>
+</html>
