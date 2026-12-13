@@ -1,10 +1,35 @@
-:root { color-scheme: dark; }
+/* ==========================================================================
+   BASE & GLOBAL STYLES
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+/* Font monospace bebas: tumpukan sistem, tanpa unduhan */
+body {
+  font-family: ui-monospace, "DejaVu Sans Mono", Consolas, Menlo,
+               "Liberation Mono", monospace;
+}
+
+/* ASCII art: tanpa ligature agar karakter tidak berubah bentuk */
+.ascii,
+.ascii-title {
+  font-variant-ligatures: none;
+  white-space: pre;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY UTILITIES
+   ========================================================================== */
 
 /* Teks untuk pembaca layar saja */
 .sr-only {
   position: absolute;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -13,15 +38,32 @@
 /* Tautan lewati: tersembunyi sampai mendapat fokus keyboard */
 .skip-link {
   position: absolute;
-  left: 0.5rem; top: -3rem;
+  left: 0.5rem;
+  top: -3rem;
   z-index: 10;
   padding: 0.4rem 0.8rem;
   background: var(--text-main);
   color: var(--bg-main);
 }
-.skip-link:focus { top: 0.5rem; }
 
-/* Kerangka */
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Indikator fokus keyboard untuk kontrol navigasi & aksi global */
+.nav-item:focus-visible,
+.tool-btn:focus-visible,
+.cv-btn:focus-visible,
+.status-item:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   APP SHELL LAYOUT
+   ========================================================================== */
+
+/* Kerangka utama grid aplikasi */
 .shell {
   display: grid;
   grid-template-columns: 3.5rem 1fr;
@@ -32,9 +74,15 @@
     "statusbar statusbar";
   height: 100dvh;
 }
-.shell > * { min-width: 0; }
 
-/* Sidebar */
+.shell > * {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   SIDEBAR NAVIGATION
+   ========================================================================== */
+
 .sidebar {
   grid-area: sidebar;
   display: flex;
@@ -44,12 +92,22 @@
   padding: 0.75rem 0;
   border-right: 1px solid var(--border);
 }
-.nav-list, .sidebar-tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 
-.nav-item, .tool-btn {
+.nav-list,
+.sidebar-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.nav-item,
+.tool-btn {
   display: grid;
   place-items: center;
-  width: 2.25rem; height: 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-muted);
@@ -57,20 +115,39 @@
   text-decoration: none;
   cursor: pointer;
 }
-.nav-item::before { content: "□"; }
-.nav-item[aria-current="page"] { color: var(--border-active); border-color: var(--border-active); }
-.nav-item[aria-current="page"]::before { content: "■"; }
 
-.tool-btn { color: var(--text-main); }
-.tool-btn[aria-disabled="true"] { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
-
-.nav-item:hover, .tool-btn:hover { color: var(--text-main); }
-.nav-item:focus-visible, .tool-btn:focus-visible, .cv-btn:focus-visible, .status-item:focus-visible {
-  outline: 2px solid var(--border-active);
-  outline-offset: 2px;
+.nav-item::before {
+  content: "□";
 }
 
-/* Header */
+.nav-item[aria-current="page"] {
+  color: var(--border-active);
+  border-color: var(--border-active);
+}
+
+.nav-item[aria-current="page"]::before {
+  content: "■";
+}
+
+.tool-btn {
+  color: var(--text-main);
+}
+
+.tool-btn[aria-disabled="true"] {
+  color: var(--text-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.nav-item:hover,
+.tool-btn:hover {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   TOPBAR HEADER
+   ========================================================================== */
+
 .topbar {
   grid-area: topbar;
   display: flex;
@@ -80,8 +157,21 @@
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--border);
 }
-.ascii-title { margin: 0; font-size: 1.75rem; line-height: 1.1; font-weight: bold; letter-spacing: 0.05em; }
-.subtitle { margin: 0.25rem 0 0; font-size: 0.9rem; font-weight: normal; color: var(--text-muted); }
+
+.ascii-title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: normal;
+  color: var(--text-muted);
+}
 
 .cv-btn {
   padding: 0.4rem 0.9rem;
@@ -89,9 +179,17 @@
   color: var(--text-main);
   text-decoration: none;
 }
-.cv-btn:hover { background: var(--border-active); color: var(--bg-main); }
 
-/* Konten dengan scrollbar internal */
+.cv-btn:hover {
+  background: var(--border-active);
+  color: var(--bg-main);
+}
+
+/* ==========================================================================
+   MAIN CONTENT & PANE CONTAINER
+   ========================================================================== */
+
+/* Konten utama dengan scrollbar internal */
 .content {
   grid-area: content;
   overflow-y: auto;
@@ -99,125 +197,258 @@
   scrollbar-color: var(--border) var(--bg-main);
 }
 
-/* Footer */
-.statusbar {
-  grid-area: statusbar;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.35rem 0.75rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.85rem;
-}
-.status-item {
-  padding: 0.1rem 0.4rem;
-  background: var(--text-main);
-  color: var(--bg-main);
-  text-decoration: none;
-}
-
-/* Font monospace bebas: tumpukan sistem, tanpa unduhan */
-body {
-  font-family: ui-monospace, "DejaVu Sans Mono", Consolas, Menlo,
-               "Liberation Mono", monospace;
-}
-
-/* ASCII art: tanpa ligature agar karakter tidak berubah bentuk */
-.ascii, .ascii-title {
-  font-variant-ligatures: none;
-  white-space: pre;
-}
-
-/* Tumpukan pane sementara */
-.pane { display: grid; gap: 1rem; }
-.pane + .pane { margin-top: 1.5rem; }
-
-/* Tiga kotak hero: lebar mengikuti mockup */
-.hero-grid {
+/* Tumpukan pane antar bagian */
+.pane {
   display: grid;
-  grid-template-columns: 2fr 1fr 2fr;
   gap: 1rem;
 }
 
+.pane + .pane {
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   SECTION: HERO (Skills, ASCII Barber Pole, Tools)
+   ========================================================================== */
+
+/* Tiga kolom hero: kolom tengah selebar isinya */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) auto minmax(0, 2fr);
+  gap: 1rem;
+}
+
+/* --- Kategori & Lencana Skills --- */
+.skill-category + .skill-category {
+  margin-top: 1rem;
+}
+
+.skill-heading {
+  margin: 0;
+  padding-bottom: 0.25rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border-active);
+}
+
+.badge-group {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.badge-group:last-child {
+  border-bottom: 0;
+}
+
+.badge-caption {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border); /* garis antar sub-grup */
+}
+
+.badges:last-child {
+  border-bottom: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--bg, var(--text-main)); /* jika --bg lupa diisi: kotak terang, bukan teks polos */
+  color: var(--fg, var(--bg-main));
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Ikon hanya muncul jika elemen/atribut ikon diisi pada lencana */
+.badge-icon {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* --- Dekorasi ASCII Barber Pole --- */
+.barber {
+  width: calc(var(--cols) * 1ch); /* --cols diisi jumlah karakter per baris */
+  margin: 0 auto;
+  line-height: 1.15;
+}
+
+.pole-edge {
+  color: var(--text-muted);
+}
+
+.pole-red {
+  color: #ff5f5f;
+  font-weight: bold;
+}
+
+.pole-blue {
+  color: #5f9bff;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   SECTION: PROJECTS CAROUSEL
+   ========================================================================== */
+
 .carousel {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;   /* minmax(0, 1fr) */
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
 }
 
-.carousel-btn[hidden] { display: none; }
-
 .carousel-btn {
-  width: 2.25rem; height: 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
   font: inherit;
   color: var(--text-main);
   background: transparent;
   border: 1px solid var(--border);
   cursor: pointer;
 }
-.carousel-btn:hover { border-color: var(--border-active); }
-.carousel-btn[aria-disabled="true"] { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
-.carousel-btn:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
 
-/* jalur geser */
+.carousel-btn[hidden] {
+  display: none;
+}
+
+.carousel-btn:hover {
+  border-color: var(--border-active);
+}
+
+.carousel-btn[aria-disabled="true"] {
+  color: var(--text-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.carousel-btn:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* Jalur geser horizontal */
 .carousel-track {
+  grid-column: 2;
   display: flex;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;       /* berhenti pas di tiap slide */
-  overscroll-behavior-x: contain;      /* geser di ujung tidak memicu back/forward browser */
+  scroll-snap-type: x mandatory;  /* berhenti pas di tiap slide */
+  overscroll-behavior-x: contain; /* geser di ujung tidak memicu back/forward browser */
   scrollbar-width: none;
 }
-.carousel-track { grid-column: 2; }
-.carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
 
 .slide {
-  flex: 0 0 100%;                      /* satu slide selebar jalur */
+  flex: 0 0 100%; /* satu slide selebar jalur */
   scroll-snap-align: center;
   display: grid;
   place-items: center;
   padding: 0.25rem;
 }
 
-/* kartu proyek */
+/* Kartu proyek */
 .slide-card {
-  position: relative;                  /* acuan untuk tautan yang diperluas */
+  position: relative; /* acuan untuk tautan yang diperluas */
   width: min(100%, 38rem);
   border: 1px solid var(--border);
   background: var(--bg-main);
 }
-.slide-card:hover, .slide-card:focus-within { border-color: var(--border-active); }
+
+.slide-card:hover,
+.slide-card:focus-within {
+  border-color: var(--border-active);
+}
 
 .slide-thumb {
-  aspect-ratio: 16 / 9;                /* semua thumbnail satu rasio, mencegah layout bergeser */
-  background: repeating-linear-gradient(45deg, var(--border) 0 1px, transparent 1px 10px);
+  aspect-ratio: 16 / 9; /* semua thumbnail satu rasio, mencegah layout bergeser */
+  background: repeating-linear-gradient(
+    45deg,
+    var(--border) 0 1px,
+    transparent 1px 10px
+  );
 }
-.slide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.slide-body { padding: 0.75rem 1rem 1rem; }
-.slide-title { margin: 0 0 0.5rem; }
-.slide-title a { color: var(--text-main); text-decoration: none; }
-.slide-title a:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
+.slide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-/* stretched link: tautan judul menutupi seluruh kartu */
-.slide-title a::after { content: ""; position: absolute; inset: 0; }
+.slide-body {
+  padding: 0.75rem 1rem 1rem;
+}
 
-.slide-more { color: var(--border-active); font-size: 0.85rem; }
-.carousel-count { margin: 0.75rem 0 0; text-align: center; color: var(--text-muted); }
+.slide-title {
+  margin: 0 0 0.5rem;
+}
+
+.slide-title a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.slide-title a:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* Stretched link: tautan judul menutupi seluruh kartu */
+.slide-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.slide-more {
+  color: var(--border-active);
+  font-size: 0.85rem;
+}
+
+.carousel-count {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SECTION: EXPERIENCE TABS
+   ========================================================================== */
 
 .tabs {
   position: sticky;
   top: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;   /* dua kolom sama lebar */
-  gap: 0.75rem;                      /* jarak antar tab */
+  grid-template-columns: 1fr 1fr; /* dua kolom sama lebar */
+  gap: 0.75rem;                    /* jarak antar tab */
   padding: 0.5rem 0;
   margin-bottom: 1rem;
-  background: var(--bg-main);        /* menutup konten yang tergulir di bawahnya */
+  background: var(--bg-main);      /* menutup konten yang tergulir di bawahnya */
   border-bottom: 1px solid var(--border);
 }
-.tabs[hidden], .tabpanel[hidden] { display: none; }
+
+.tabs[hidden],
+.tabpanel[hidden] {
+  display: none;
+}
 
 .tab {
   padding: 0.5rem 1rem;
@@ -229,7 +460,10 @@ body {
   border: 2px dashed var(--border-active);
   cursor: pointer;
 }
-.tab[aria-selected="false"]::before { content: "▸ "; }
+
+.tab[aria-selected="false"]::before {
+  content: "▸ ";
+}
 
 .tab[aria-selected="true"] {
   color: var(--bg-main);
@@ -237,16 +471,23 @@ body {
   border-style: solid;
 }
 
-.tab:focus-visible { outline: 2px solid var(--text-main); outline-offset: 3px; }
+.tab:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   SECTION: ACHIEVEMENTS GRID
+   ========================================================================== */
 
 .achv-grid {
   list-style: none;
   margin: 0 auto;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* dua kolom sama lebar */
+  grid-template-columns: repeat(2, 1fr); /* dua kolom sama lebar */
   gap: 1rem;
-  width: min(100%, 32rem);                  /* tidak selebar panel */
+  width: min(100%, 32rem);                /* tidak selebar panel */
 }
 
 .achv-card {
@@ -258,20 +499,79 @@ body {
   color: var(--text-main);
   text-decoration: none;
 }
-.achv-card:hover { border-color: var(--border-active); }
-.achv-card:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
+
+.achv-card:hover {
+  border-color: var(--border-active);
+}
+
+.achv-card:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
 
 .achv-thumb {
-  aspect-ratio: 1;                          /* persegi */
-  background: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 10px);
+  aspect-ratio: 1; /* persegi */
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--border) 0 1px,
+    transparent 1px 10px
+  );
 }
-.achv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.achv-title { font-size: 0.9rem; }
+.achv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-.achv-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-.achv-year { font-size: 0.8rem; color: var(--text-muted); }
+.achv-title {
+  font-size: 0.9rem;
+}
 
-.achv-all { margin: 1rem 0 0; text-align: center; }
-.achv-all a { color: var(--border-active); }
-.achv-all a:focus-visible { outline: 2px solid var(--border-active); outline-offset: 2px; }
+.achv-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.achv-year {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.achv-all {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.achv-all a {
+  color: var(--border-active);
+}
+
+.achv-all a:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   STATUSBAR FOOTER
+   ========================================================================== */
+
+.statusbar {
+  grid-area: statusbar;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.status-item {
+  padding: 0.1rem 0.4rem;
+  background: var(--text-main);
+  color: var(--bg-main);
+  text-decoration: none;
+}

@@ -1,22 +1,32 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
+  <!-- Meta & Judul Halaman -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yozarino Hady — IoT Engineer, Firmware Developer, Embedded System</title>
   <link rel="icon" href="data:,">
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="tui-base.css">
   <link rel="stylesheet" href="home.css">
 
+  <!-- Scripts -->
   <script src="home.js" defer></script>
 </head>
 
 <body>
+  <!-- Aksesibilitas: Lewati Navigasi -->
   <a class="skip-link" href="#content">Lewati ke konten</a>
 
+  <!-- Wadah Utama Aplikasi -->
   <div class="shell">
 
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION
+         =================================================================== -->
     <nav class="sidebar" aria-label="Navigasi utama">
       <ul class="nav-list">
         <li><a class="nav-item" href="#hero" aria-current="page"><span class="sr-only">Hero</span></a></li>
@@ -24,12 +34,16 @@
         <li><a class="nav-item" href="#experience"><span class="sr-only">Experience</span></a></li>
         <li><a class="nav-item" href="#achievements"><span class="sr-only">Achievements</span></a></li>
       </ul>
+
       <div class="sidebar-tools">
         <button class="tool-btn" type="button" title="Performance mode">PM</button>
         <button class="tool-btn" type="button" aria-disabled="true" title="Tema (belum tersedia)">TH</button>
       </div>
     </nav>
 
+    <!-- ===================================================================
+         TOPBAR HEADER
+         =================================================================== -->
     <header class="topbar">
       <div class="brand">
         <h1 class="sr-only">Yozarino Hady</h1>
@@ -39,157 +53,250 @@
       <a class="cv-btn" href="#">CV</a>
     </header>
 
+    <!-- ===================================================================
+         MAIN CONTENT
+         =================================================================== -->
     <main class="content" id="content" tabindex="0" aria-label="Konten">
 
-  <section class="pane" id="hero"
-           data-subtitle="IoT Engineer, Firmware Developer, Embedded System">
-    <div class="tui-panel" data-label="SUMMARY">
-      <p data-slot="summary">Ringkasan diri dua sampai tiga baris.</p>
-    </div>
-
-    <div class="hero-grid">
-      <div class="tui-panel" data-label="SKILLS">
-        <div data-slot="skills">primary dan secondary</div>
-      </div>
-      <div class="tui-panel" aria-hidden="true">
-        <pre class="ascii" data-slot="barber"></pre>
-      </div>
-      <div class="tui-panel" data-label="TOOLS">
-        <div data-slot="tools"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pane" id="projects" data-subtitle="Projects">
-  <div class="tui-panel" data-label="PROJECTS">
-
-    <div class="carousel" role="region" aria-roledescription="carousel"
-         aria-label="Proyek unggulan">
-
-      <button class="carousel-btn" type="button" data-dir="-1"
-              aria-label="Proyek sebelumnya" hidden>◀</button>
-
-      <div class="carousel-track" data-slot="carousel">
-
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 dari 3">
-          <div class="slide-card">
-            <div class="slide-thumb" aria-hidden="true"></div>
-            <div class="slide-body">
-              <h3 class="slide-title"><a href="projects.html#proyek-1">Nama proyek</a></h3>
-              <p data-slot="brief">Ringkasan singkat proyek.</p>
-              <span class="slide-more" aria-hidden="true">klik untuk selengkapnya →</span>
-            </div>
-          </div>
+      <!-- SECTION: Hero (Summary, Skills, ASCII Art, Tools) -->
+      <section
+        class="pane"
+        id="hero"
+        data-subtitle="IoT Engineer, Firmware Developer, Embedded System"
+      >
+        <div class="tui-panel" data-label="SUMMARY">
+          <p data-slot="summary">Ringkasan diri dua sampai tiga baris.</p>
         </div>
 
-        <!-- salin blok .slide di atas dua kali, ubah label menjadi "2 dari 3" dan "3 dari 3",
-             serta href menjadi #proyek-2 dan #proyek-3 -->
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 dari 3">
-          <div class="slide-card">
-            <div class="slide-thumb" aria-hidden="true"></div>
-            <div class="slide-body">
-              <h3 class="slide-title"><a href="projects.html#proyek-2">Nama proyek</a></h3>
-              <p data-slot="brief">Ringkasan singkat proyek.</p>
-              <span class="slide-more" aria-hidden="true">klik untuk selengkapnya →</span>
-            </div>
+        <div class="hero-grid">
+          <!-- Panel Skills -->
+          <div class="tui-panel" data-label="SKILLS">
+            <section class="skill-category">
+              <h3 class="skill-heading">IoT &amp; Embedded Systems</h3>
+
+              <ul class="badges">
+                <li class="badge" style="--bg:#00979d; --fg:#0b0b0b">
+                  <img
+                    class="badge-icon"
+                    src="https://cdn.simpleicons.org/arduino/0b0b0b"
+                    alt=""
+                    width="16"
+                    height="16"
+                  >Arduino
+                </li>
+                <!-- lencana lain pada sub-grup yang sama -->
+              </ul>
+
+              <ul class="badges">
+                <!-- sub-grup berikutnya -->
+              </ul>
+            </section>
+          </div>
+
+          <!-- Panel Dekorasi ASCII -->
+          <div class="tui-panel" aria-hidden="true">
+            <pre
+              class="ascii barber"
+              style="--cols: 10"
+              data-slot="barber"
+              aria-hidden="true"
+            ></pre>
+          </div>
+
+          <!-- Panel Tools -->
+          <div class="tui-panel" data-label="TOOLS">
+            <div data-slot="tools"></div>
           </div>
         </div>
+      </section>
 
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 dari 3">
-          <div class="slide-card">
-            <div class="slide-thumb" aria-hidden="true"></div>
-            <div class="slide-body">
-              <h3 class="slide-title"><a href="projects.html#proyek-3">Nama proyek</a></h3>
-              <p data-slot="brief">Ringkasan singkat proyek.</p>
-              <span class="slide-more" aria-hidden="true">klik untuk selengkapnya →</span>
+      <!-- SECTION: Projects Carousel -->
+      <section class="pane" id="projects" data-subtitle="Projects">
+        <div class="tui-panel" data-label="PROJECTS">
+          <div
+            class="carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Proyek unggulan"
+          >
+            <button
+              class="carousel-btn"
+              type="button"
+              data-dir="-1"
+              aria-label="Proyek sebelumnya"
+              hidden
+            >◀</button>
+
+            <div class="carousel-track" data-slot="carousel">
+              <!-- Slide 1 -->
+              <div
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 dari 3"
+              >
+                <div class="slide-card">
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                  <div class="slide-body">
+                    <h3 class="slide-title"><a href="projects.html#proyek-1">Nama proyek</a></h3>
+                    <p data-slot="brief">Ringkasan singkat proyek.</p>
+                    <span class="slide-more" aria-hidden="true">klik untuk selengkapnya →</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 dari 3"
+              >
+                <div class="slide-card">
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                  <div class="slide-body">
+                    <h3 class="slide-title"><a href="projects.html#proyek-2">Nama proyek</a></h3>
+                    <p data-slot="brief">Ringkasan singkat proyek.</p>
+                    <span class="slide-more" aria-hidden="true">klik untuk selengkapnya →</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 dari 3"
+              >
+                <div class="slide-card">
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                  <div class="slide-body">
+                    <h3 class="slide-title"><a href="projects.html#proyek-3">Nama proyek</a></h3>
+                    <p data-slot="brief">Ringkasan singkat proyek.</p>
+                    <span class="slide-more" aria-hidden="true">klik untuk selengkapnya →</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <button
+              class="carousel-btn"
+              type="button"
+              data-dir="1"
+              aria-label="Proyek berikutnya"
+              hidden
+            >▶</button>
+          </div>
+
+          <p class="carousel-count" data-slot="count" aria-hidden="true">1 / 3</p>
+        </div>
+      </section>
+
+      <!-- SECTION: Experience Tabs -->
+      <section class="pane" id="experience" data-subtitle="Experience">
+        <div class="tui-panel" data-label="EXPERIENCE">
+          <!-- Navigasi Tab -->
+          <div class="tabs" role="tablist" aria-label="Jenis pengalaman" hidden>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-professional"
+              aria-controls="panel-professional"
+              aria-selected="true"
+            >PROFESSIONAL</button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-organization"
+              aria-controls="panel-organization"
+              aria-selected="false"
+              tabindex="-1"
+            >ORGANIZATION</button>
+          </div>
+
+          <!-- Panel Tab: Professional -->
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id="panel-professional"
+            aria-labelledby="tab-professional"
+            tabindex="0"
+          >
+            <article class="entry">
+              <h3 data-slot="role">Peran</h3>
+              <p><span data-slot="org">Organisasi</span> · <span data-slot="period">Periode</span></p>
+              <ul data-slot="outputs">
+                <li>Output yang dihasilkan</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Panel Tab: Organization -->
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id="panel-organization"
+            aria-labelledby="tab-organization"
+            tabindex="0"
+          >
+            <article class="entry">
+              <h3 data-slot="role">Peran</h3>
+              <p><span data-slot="org">Organisasi</span> · <span data-slot="period">Periode</span></p>
+              <ul data-slot="softskills">
+                <li>Soft skill yang ditonjolkan</li>
+              </ul>
+            </article>
           </div>
         </div>
+      </section>
 
-      </div>
+      <!-- SECTION: Achievements Grid -->
+      <section class="pane" id="achievements" data-subtitle="Achievements">
+        <div class="tui-panel" data-label="ACHIEVEMENTS">
+          <ul class="achv-grid" data-slot="grid">
+            <li>
+              <a class="achv-card" href="achievements.html#pencapaian-1">
+                <div class="achv-thumb" aria-hidden="true"></div>
+                <span class="achv-title">Judul pencapaian</span>
+                <time class="achv-year" datetime="2026">2026</time>
+              </a>
+            </li>
 
-      <button class="carousel-btn" type="button" data-dir="1"
-              aria-label="Proyek berikutnya" hidden>▶</button>
-    </div>
+            <li>
+              <a class="achv-card" href="achievements.html#pencapaian-2">
+                <div class="achv-thumb" aria-hidden="true"></div>
+                <span class="achv-title">Judul pencapaian</span>
+                <time class="achv-year" datetime="2026">2026</time>
+              </a>
+            </li>
 
-    <p class="carousel-count" data-slot="count" aria-hidden="true">1 / 3</p>
-  </div>
-  </section>
+            <li>
+              <a class="achv-card" href="achievements.html#pencapaian-3">
+                <div class="achv-thumb" aria-hidden="true"></div>
+                <span class="achv-title">Judul pencapaian</span>
+                <time class="achv-year" datetime="2026">2026</time>
+              </a>
+            </li>
 
-  <section class="pane" id="experience" data-subtitle="Experience">
-  <div class="tui-panel" data-label="EXPERIENCE">
+            <li>
+              <a class="achv-card" href="achievements.html#pencapaian-4">
+                <div class="achv-thumb" aria-hidden="true"></div>
+                <span class="achv-title">Judul pencapaian</span>
+                <time class="achv-year" datetime="2026">2026</time>
+              </a>
+            </li>
+          </ul>
 
-    <div class="tabs" role="tablist" aria-label="Jenis pengalaman" hidden>
-      <button class="tab" role="tab" id="tab-professional"
-              aria-controls="panel-professional" aria-selected="true">PROFESSIONAL</button>
-      <button class="tab" role="tab" id="tab-organization"
-              aria-controls="panel-organization" aria-selected="false" tabindex="-1">ORGANIZATION</button>
-    </div>
+          <p class="achv-all"><a href="achievements.html">lihat semua →</a></p>
+        </div>
+      </section>
 
-    <div class="tabpanel" role="tabpanel" id="panel-professional"
-         aria-labelledby="tab-professional" tabindex="0">
-      <article class="entry">
-        <h3 data-slot="role">Peran</h3>
-        <p><span data-slot="org">Organisasi</span> · <span data-slot="period">Periode</span></p>
-        <ul data-slot="outputs"><li>Output yang dihasilkan</li></ul>
-      </article>
-    </div>
+    </main>
 
-    <div class="tabpanel" role="tabpanel" id="panel-organization"
-         aria-labelledby="tab-organization" tabindex="0">
-      <article class="entry">
-        <h3 data-slot="role">Peran</h3>
-        <p><span data-slot="org">Organisasi</span> · <span data-slot="period">Periode</span></p>
-        <ul data-slot="softskills"><li>Soft skill yang ditonjolkan</li></ul>
-      </article>
-    </div>
-
-  </div>
-  </section>
-
-  <section class="pane" id="achievements" data-subtitle="Achievements">
-  <div class="tui-panel" data-label="ACHIEVEMENTS">
-
-    <ul class="achv-grid" data-slot="grid">
-      <li>
-        <a class="achv-card" href="achievements.html#pencapaian-1">
-          <div class="achv-thumb" aria-hidden="true"></div>
-          <span class="achv-title">Judul pencapaian</span>
-          <time class="achv-year" datetime="2026">2026</time>
-        </a>
-      </li>
-
-      <li>
-        <a class="achv-card" href="achievements.html#pencapaian-2">
-          <div class="achv-thumb" aria-hidden="true"></div>
-          <span class="achv-title">Judul pencapaian</span>
-          <time class="achv-year" datetime="2026">2026</time>
-        </a>
-      </li>
-
-      <li>
-        <a class="achv-card" href="achievements.html#pencapaian-3">
-          <div class="achv-thumb" aria-hidden="true"></div>
-          <span class="achv-title">Judul pencapaian</span>
-          <time class="achv-year" datetime="2026">2026</time>
-        </a>
-      </li>
-
-      <li>
-        <a class="achv-card" href="achievements.html#pencapaian-4">
-          <div class="achv-thumb" aria-hidden="true"></div>
-          <span class="achv-title">Judul pencapaian</span>
-          <time class="achv-year" datetime="2026">2026</time>
-        </a>
-      </li>
-    </ul>
-    <p class="achv-all"><a href="achievements.html">lihat semua →</a></p>
-
-  </div>
-  </section>
-
-  </main>
-
+    <!-- ===================================================================
+         STATUSBAR FOOTER
+         =================================================================== -->
     <footer class="statusbar">
       <a class="status-item" href="#">contact info</a>
       <span class="status-item">binary clock</span>
@@ -198,4 +305,5 @@
 
   </div>
 </body>
+
 </html>
