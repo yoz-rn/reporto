@@ -2,93 +2,64 @@
    SHARED UTILITIES
    ========================================================================== */
 
-/**
- * Mengecek apakah animasi harus diminimalkan berdasarkan preferensi sistem
- * atau status Performance Mode (PM).
- * @returns {boolean}
- */
-function isReducedMotion() {
-  return (
+const isReducedMotion =
+  window.AsciiAnim?.isReducedMotion ??
+  (() =>
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    document.documentElement.dataset.pm === 'on'
-  );
-}
+    document.documentElement.dataset.pm === 'on');
 
-/* ==========================================================================
-   SECTION: HERO (ASCII Barber Pole Animation)
-   ========================================================================== */
+// Splash Screen
+function initSplash() {
+  const root = document.documentElement;
+  if (!root.classList.contains('splash-on')) return;
 
-/**
- * Membangun satu frame HTML untuk animasi ASCII barber pole.
- * @param {number} frame - Indeks frame saat ini (0–7).
- * @param {number} [tall=12] - Tinggi batang barber pole dalam baris.
- * @returns {string}
- */
-function buildPoleFrame(frame, tall = 12) {
-  const edge = (s) => `<span class="pole-edge">${s}</span>`;
-  let out = edge('   .-""-.\n  /______\\\n');
+  const splashEl = document.querySelector('.splash');
+  if (!splashEl) return;
 
-  for (let i = 0; i < tall; i++) {
-    const idx = (i - frame + 8) % 4; // Posisi pita pada baris ini
-    const pos = i - frame + 7;
-    const cls = Math.floor(pos / 4) % 2 === 0 ? 'pole-red' : 'pole-blue';
-    const stripe = `<span class="${cls}">///</span>`;
-    const row = [`${stripe}   `, `   ${stripe}`, `  ${stripe} `, ` ${stripe}  `][idx];
+  const slEl = splashEl.querySelector('[data-slot="sl"]');
+  const runningTextEl = splashEl.querySelector('[data-slot="running-text"]');
 
-    out += `${edge('  |')}${row}${edge('|')}\n`;
+  const slAnim =
+    slEl && window.AsciiAnim
+      ? AsciiAnim.initSteamLocomotive(slEl, {
+          frameMs: 70,      // ~14.3 FPS
+          stepCols: 3,      // melangkah 3 kolom per tick
+          lowPriority: true,
+        })
+      : null;
+
+  const runningTextAnim =
+    runningTextEl && window.AsciiAnim
+      ? AsciiAnim.initRunningText(runningTextEl, {
+          frameMs: 75,      // ~13.3 FPS
+          stepCols: 2,      // melangkah 2 kolom per tick
+          gap: 12,
+        })
+      : null;
+
+  const MAX_MS = 3800;
+  let done = false;
+
+  function finish() {
+    if (done) return;
+    done = true;
+
+    root.classList.remove('splash-on');
+    try { sessionStorage.setItem('splashSeen', '1'); } catch (e) {}
+
+    splashEl.removeEventListener('click', finish);
+    removeEventListener('keydown', finish);
+
+    slAnim?.stop();
+    runningTextAnim?.stop();
   }
 
-  return out + edge("  \\______/\n   '----'");
-}
+  splashEl.addEventListener('click', finish);
+  addEventListener('keydown', finish);
+  setTimeout(finish, MAX_MS);
 
-/**
- * Menginisialisasi animasi ASCII barber pole dengan deteksi visibilitas viewport
- * dan tab browser.
- * @param {HTMLElement} el - Elemen target <pre>.
- * @param {object} [options]
- * @param {number} [options.tall=12] - Jumlah baris batang.
- * @param {number} [options.frameMs=120] - Interval antar frame dalam milidetik.
- * @returns {{ sync: () => void }}
- */
-function initBarberPole(el, { tall = 12, frameMs = 120 } = {}) {
-  const frames = Array.from({ length: 8 }, (_, f) => buildPoleFrame(f, tall));
-  let frame = 0;
-  let timer = null;
-  let visible = true;
-
-  const draw = () => {
-    el.innerHTML = frames[frame];
-  };
-
-  // Menjalankan atau menghentikan interval animasi sesuai kondisi layar & PM
-  function sync() {
-    const shouldRun = visible && !document.hidden && !isReducedMotion();
-
-    if (shouldRun && !timer) {
-      timer = setInterval(() => {
-        frame = (frame + 1) % 8;
-        draw();
-      }, frameMs);
-    }
-
-    if (!shouldRun && timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  // Pantau visibilitas elemen di viewport serta perpindahan tab browser
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(el);
-
-  document.addEventListener('visibilitychange', sync);
-
-  draw();
-  sync();
-
-  return { sync }; // Diekspos agar tombol Performance Mode (PM) dapat memicu pembaruan
+  slAnim?.start();
+  runningTextAnim?.start();
 }
 
 /* ==========================================================================
@@ -107,7 +78,6 @@ function initCarousel(root) {
   const count = root.parentElement.querySelector('[data-slot="count"]');
   let index = 0;
 
-  // 1. Baca posisi scroll dan perbarui indikator serta status tombol
   function update() {
     index = Math.round(track.scrollLeft / track.clientWidth);
     count.textContent = `${index + 1} / ${slides.length}`;
@@ -115,7 +85,6 @@ function initCarousel(root) {
     btnNext.setAttribute('aria-disabled', String(index === slides.length - 1));
   }
 
-  // 2. Gulir menuju slide dengan indeks tertentu
   function goTo(targetIndex) {
     track.scrollTo({
       left: targetIndex * track.clientWidth,
@@ -123,7 +92,6 @@ function initCarousel(root) {
     });
   }
 
-  // 3. Tampilkan dan pasang listener pada tombol navigasi panah
   [btnPrev, btnNext].forEach((btn) => {
     btn.hidden = false;
     btn.addEventListener('click', () => {
@@ -132,7 +100,6 @@ function initCarousel(root) {
     });
   });
 
-  // 4. Ikuti pergeseran manual (sentuhan, trackpad, atau fokus keyboard)
   let ticking = false;
   track.addEventListener('scroll', () => {
     if (ticking) return;
@@ -143,7 +110,6 @@ function initCarousel(root) {
     });
   });
 
-  // 5. Jaga posisi slide tetap presisi saat ukuran viewport berubah
   window.addEventListener('resize', () => {
     track.scrollTo({
       left: index * track.clientWidth,
@@ -177,7 +143,6 @@ function initExperienceTabs(tablist) {
     });
   }
 
-  // Tampilkan tablist saat JS aktif dan pilih tab pertama sebagai bawaan
   tablist.hidden = false;
   select(tabs[0]);
 
@@ -210,11 +175,13 @@ function initExperienceTabs(tablist) {
    INITIALIZATION (Entry Point)
    ========================================================================== */
 
+initSplash();
+
 const pole = document.querySelector('.barber');
-if (pole) initBarberPole(pole);
+if (pole && window.AsciiAnim) AsciiAnim.initBarberPole(pole);
 
 const carouselRoot = document.querySelector('#projects .carousel');
 if (carouselRoot) initCarousel(carouselRoot);
 
 const experienceTablist = document.querySelector('#experience [role="tablist"]');
-if (experienceTablist) initExperienceTabs(experienceTablist); 
+if (experienceTablist) initExperienceTabs(experienceTablist);

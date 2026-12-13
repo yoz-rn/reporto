@@ -14,12 +14,29 @@
   <link rel="stylesheet" href="home.css">
 
   <!-- Scripts -->
-  <script src="home.js" defer></script>
+  <script>
+    try {
+      if (!sessionStorage.getItem('splashSeen') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('splash-on');
+      }
+    } catch (e) {}
+  </script>
+
 </head>
 
 <body>
   <!-- Aksesibilitas: Lewati Navigasi -->
   <a class="skip-link" href="#content">Lewati ke konten</a>
+
+  <!-- Splash Screen -->
+  <div class="splash" aria-hidden="true">
+    <div class="splash-stage">
+      <pre class="ascii" data-slot="sl"></pre>
+    </div>
+    <hr class="splash-rule">
+    <pre class="ascii splash-text" data-slot="running-text">LOADING... PLEASE HOLD..</pre>
+  </div>
 
   <!-- Wadah Utama Aplikasi -->
   <div class="shell">
@@ -65,7 +82,7 @@
         data-subtitle="IoT Engineer, Firmware Developer, Embedded System"
       >
         <div class="tui-panel" data-label="SUMMARY">
-          <p data-slot="summary">Ringkasan diri dua sampai tiga baris.</p>
+          <p data-slot="summary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent eu lobortis justo. Aenean quis turpis eu purus aliquam aliquet a non dolor. Curabitur tempor leo at metus scelerisque, iaculis consectetur quam condimentum. Aenean a lorem ut tellus sagittis ultricies. Nullam et venenatis nunc, ac porttitor odio. Mauris id lorem volutpat, bibendum magna vestibulum, gravida nunc. Curabitur a ullamcorper lacus, in pharetra neque. Cras non justo suscipit, viverra massa egestas, accumsan orci. Sed in auctor odio. .</p>
         </div>
 
         <div class="hero-grid">
@@ -105,7 +122,24 @@
 
           <!-- Panel Tools -->
           <div class="tui-panel" data-label="TOOLS">
-            <div data-slot="tools"></div>
+            <section class="skill-category">
+              <h3 class="skill-heading">Design and UI/UX</h3>
+
+              <ul class="badges">
+                <li class="badge" style="--bg:#f24e1e; --fg:#0b0b0b">
+                  <img class="badge-icon" src="https://cdn.simpleicons.org/figma/0b0b0b"
+                      alt="" width="16" height="16">Figma
+                </li>
+                <li class="badge" style="--bg:#f08705; --fg:#0b0b0b">
+                  <img class="badge-icon" src="https://cdn.simpleicons.org/diagramsdotnet/0b0b0b"
+                      alt="" width="16" height="16">draw.io
+                </li>
+              </ul>
+
+              <ul class="badges">
+                <!-- sub-grup berikutnya, misalnya IDE dan editor -->
+              </ul>
+            </section>
           </div>
         </div>
       </section>
@@ -304,6 +338,10 @@
     </footer>
 
   </div>
+
+  <script src="ascii-anim.js"></script>
+  <script src="home.js"></script>
+
 </body>
 
 </html>

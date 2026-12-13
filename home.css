@@ -59,6 +59,50 @@ body {
   outline-offset: 2px;
 }
 
+/* Splash Screen */
+.splash { display: none; }                /* tersembunyi secara bawaan */
+
+html.splash-on .splash {                  /* tampil hanya jika kelas ini dipasang */
+  position: fixed;
+  inset: 0;
+  z-index: 100;                           /* di atas kerangka dan skip-link */
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 1rem;
+  padding: 2rem;
+  background: var(--bg-main);
+}
+
+.splash-stage {
+  width: min(100%, 48rem);
+  justify-self: center;
+  align-self: center;
+  min-height: 40dvh;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.splash-stage [data-slot="sl"] {
+  width: 100%;
+  margin: 0;
+  line-height: 1.1;
+  overflow: hidden;
+}
+
+.splash-rule { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border); }
+
+.splash-text {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-align: left;
+  font-size: clamp(0.65rem, 1.4vw, 0.9rem);
+  line-height: 1.1;
+  font-weight: bold;
+}
+
 /* ==========================================================================
    APP SHELL LAYOUT
    ========================================================================== */
